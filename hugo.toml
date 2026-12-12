@@ -1,0 +1,80 @@
+# 站点根配置：决定发布地址、语言、主题与主题参数
+baseURL = 'https://utequal.github.io/'
+# 语言键：决定 <html lang> 与主题 i18n 语言包（PaperMod 自带 zh.yaml）
+defaultContentLanguage = 'zh'
+# 本地化标签：须带 script 子标签，Hugo 不识别 zh-cn / zh-CN 这类写法
+locale = 'zh-Hans-CN'
+title = 'Hello Universe'
+theme = 'PaperMod'
+
+# 中文无空格分词，开启后 WordCount / ReadingTime / Summary 才准确
+hasCJKLanguage = true
+# 无时区的 front matter 日期按北京时间解析
+timeZone = 'Asia/Shanghai'
+# 生成 robots.txt
+enableRobotsTXT = true
+
+# PaperMod 站内搜索依赖首页的 JSON 输出
+[outputs]
+home = ['HTML', 'RSS', 'JSON']
+
+# 每次构建自动删掉 public 里的孤儿文件（已删文章、改过 permalink 的旧目录）
+# 默认保留 .git、.gitignore、.gitattributes 以及点开头的目录
+[build.cleanDestinationDir]
+enable = true
+
+# 让本地 hugo 构建与 CI 的产物一致，不依赖命令行 --minify
+[minify]
+minifyOutput = true
+
+# 允许 Markdown 里直接写 HTML（嵌入视频、iframe、自定义 div 等）
+# 只对自有内容的站点开放，多人投稿站点不要打开
+[markup.goldmark.renderer]
+unsafe = true
+
+[params]
+author = "utequal"
+defaultTheme = "auto"
+ShowToc = true
+TocOpen = false
+ShowReadingTime = true
+# 与阅读时间并列显示字数（配合 hasCJKLanguage，中文统计才准）
+ShowWordCount = true
+ShowPostNavLinks = true
+ShowBreadCrumbs = true
+ShowCodeCopyButtons = true
+ShowFullTextinRSS = true
+
+# 站内搜索的 Fuse.js 参数：阈值调低提升准确率，limit 限制返回条数
+[params.fuseOpts]
+threshold = 0.3
+limit = 20
+isCaseSensitive = false
+
+# 文章底部“编辑此页”，直接跳到 GitHub 上的源文件
+[params.editPost]
+URL = "https://github.com/utequal/utequal.github.io/edit/main/content"
+Text = "编辑此页"
+appendFilePath = true
+
+[menu]
+[[menu.main]]
+name = "首页"
+url = "/"
+weight = 1
+[[menu.main]]
+name = "文章"
+url = "/posts/"
+weight = 2
+[[menu.main]]
+name = "标签"
+url = "/tags/"
+weight = 3
+[[menu.main]]
+name = "搜索"
+url = "/search/"
+weight = 4
+[[menu.main]]
+name = "关于"
+url = "/about/"
+weight = 5
