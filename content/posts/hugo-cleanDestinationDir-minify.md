@@ -1,5 +1,5 @@
 ---
-title: "hugo --cleanDestinationDir --minify 详解"
+title: "hugo --cleanDestinationDir --minify"
 description: "逐项拆解 hugo 构建命令里 --cleanDestinationDir 与 --minify 两个参数：清理规则、配置等价写法、实测结果与常见踩坑点。"
 date: 2026-12-14
 draft: false
